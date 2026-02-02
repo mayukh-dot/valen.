@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Valentine's Proposition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #8B0000;
+            --cream: #FFF8E7;
+            --gold: #D4AF37;
+            --dark-green: #2C5F2D;
+            --charcoal: #2B2B2B;
+            --ivory: #FFFFF0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cream);
+            overflow: hidden;
+            position: relative;
+            color: var(--charcoal);
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--burgundy);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--burgundy);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+        }
+
+        /* Cursor trail */
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--burgundy);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            animation: trailFade 0.8s ease-out;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 0.6; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        /* Subtle damask pattern background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(139, 0, 0, 0.02) 50px, rgba(139, 0, 0, 0.02) 100px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Ornamental corners */
+        .corner-ornament {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-style: solid;
+            border-color: var(--gold);
+            opacity: 0.3;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .corner-ornament.top-left {
+            top: 0;
+            left: 0;
+            border-width: 2px 0 0 2px;
+        }
+
+        .corner-ornament.top-right {
+            top: 0;
+            right: 0;
+            border-width: 2px 2px 0 0;
+        }
+
+        .corner-ornament.bottom-left {
+            bottom: 0;
+            left: 0;
+            border-width: 0 0 2px 2px;
+        }
+
+        .corner-ornament.bottom-right {
+            bottom: 0;
+            right: 0;
+            border-width: 0 2px 2px 0;
+        }
+
+        /* Animated rose petals */
+        .rose-petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--burgundy), #A52A2A);
+            border-radius: 50% 0 50% 0;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: petalFall linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating subtle ornaments */
+        .float-ornament {
+            position: absolute;
+            font-size: 40px;
+            color: var(--burgundy);
+            opacity: 0.1;
+            pointer-events: none;
+            animation: gentleFloat 20s infinite ease-in-out;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Music control button */
+        .music-control {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--burgundy);
+            border-radius: 50%;
+            background: var(--ivory);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.2);
+        }
+
+        .music-control::before {
+            content: '♪';
+            font-size: 24px;
+            color: var(--burgundy);
+        }
+
+        .music-control.playing::before {
+            animation: musicNote 1s infinite;
+        }
+
+        @keyframes musicNote {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .container {
+            text-align: center;
+            background: var(--ivory);
+            padding: 80px 70px;
+            border: 3px solid var(--gold);
+            box-shadow: 
+                0 0 0 1px var(--charcoal),
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 0 100px rgba(212, 175, 55, 0.05);
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            margin: 40px;
+            animation: containerAppear 1s ease-out;
+            cursor: auto;
+        }
+
+        @keyframes containerAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--gold);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: -30px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--burgundy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+            animation: sealAppear 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes sealAppear {
+            from {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .monogram {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--burgundy);
+            margin-bottom: 30px;
+            letter-spacing: 8px;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 25px auto;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--ivory);
+            color: var(--gold);
+            font-size: 12px;
+            padding: 0 10px;
+        }
+
+        .date-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--burgundy);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease-out 0.5s forwards;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 25px;
+            line-height: 1.3;
+            letter-spacing: 1px;
+            min-height: 70px;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--burgundy);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3s steps(30) 0.8s forwards, blink 0.75s step-end infinite;
+            display: inline-block;
+            opacity: 0;
+        }
+
+        @keyframes typing {
+            from { 
+                width: 0;
+                opacity: 1;
+            }
+            to { 
+                width: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--burgundy); }
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: var(--charcoal);
+            margin-bottom: 50px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 3.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-ornament {
+            font-size: 40px;
+            margin: 35px 0;
+            display: inline-block;
+            color: var(--burgundy);
+            opacity: 0;
+            animation: subtlePulse 3s ease-in-out infinite, fadeInScale 0.8s ease-out 4.2s forwards;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+        }
+
+        .button-container {
+            margin-top: 50px;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            position: relative;
+            min-height: 70px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 4.5s forwards;
+        }
+
+        button {
+            padding: 16px 45px;
+            font-size: 15px;
+            font-weight: 500;
+            border: 2px solid;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        button:hover::before {
+            left: 0;
+        }
+
+        #yesBtn {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2);
+        }
+
+        #yesBtn::before {
+            background: var(--burgundy);
+        }
+
+        #yesBtn:hover {
+            color: var(--ivory);
+            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #yesBtn:hover ~ .yes-hint {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #noBtn {
+            border-color: var(--charcoal);
+            color: var(--charcoal);
+            opacity: 0.6;
+        }
+
+        #noBtn::before {
+            background: var(--charcoal);
+        }
+
+        #noBtn:hover {
+            color: var(--ivory);
+        }
+
+        .yes-hint {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            font-size: 12px;
+            color: var(--burgundy);
+            font-style: italic;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* No button size increase effect */
+        #yesBtn.enlarged {
+            padding: 22px 60px;
+            font-size: 18px;
+            animation: emphasize 0.5s ease;
+        }
+
+        @keyframes emphasize {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Celebration overlay */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: elegantFadeIn 1s ease;
+        }
+
+        @keyframes elegantFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration-frame {
+            text-align: center;
+            padding: 100px 80px;
+            border: 3px solid var(--gold);
+            background: var(--ivory);
+            box-shadow: 
+                0 0 0 1px var(--charcoal),
+                0 30px 90px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: celebrationAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 700px;
+            margin: 40px;
+        }
+
+        @keyframes celebrationAppear {
+            from { 
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to { 
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .celebration-frame::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--gold);
+            opacity: 0.4;
+        }
+
+        .celebration h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            color: var(--burgundy);
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .celebration-ornament {
+            font-size: 80px;
+            margin: 30px 0;
+            animation: gentleRotate 4s ease-in-out infinite;
+            display: inline-block;
+            color: var(--burgundy);
+        }
+
+        @keyframes gentleRotate {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+        }
+
+        .celebration-message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: var(--charcoal);
+            font-weight: 300;
+            margin-top: 30px;
+            opacity: 0;
+            animation: fadeInMessage 0.8s ease 0.5s forwards;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+        }
+
+        .celebration-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--burgundy);
+            margin-top: 40px;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInMessage 0.8s ease 0.8s forwards;
+        }
+
+        .love-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(139, 0, 0, 0.05);
+            border-left: 3px solid var(--burgundy);
+            font-size: 16px;
+            font-style: italic;
+            color: var(--charcoal);
+            opacity: 0;
+            animation: fadeInMessage 0.8s ease 1.1s forwards;
+        }
+
+        /* Confetti - elegant version */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0.6;
+        }
+
+        @keyframes confettiDrift {
+            to {
+                transform: translateY(100vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 60px 40px;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .celebration-frame {
+                padding: 60px 40px;
+                margin: 20px;
+            }
+
+            .celebration h2 {
+                font-size: 48px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .corner-ornament {
+                width: 100px;
+                height: 100px;
+            }
+
+            .music-control {
+                top: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .custom-cursor, .cursor-dot {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor elements -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Music control -->
+    <div class="music-control" id="musicControl" title="Toggle Music"></div>
+
+    <!-- Corner ornaments -->
+    <div class="corner-ornament top-left"></div>
+    <div class="corner-ornament top-right"></div>
+    <div class="corner-ornament bottom-left"></div>
+    <div class="corner-ornament bottom-right"></div>
+
+    <!-- Floating ornaments -->
+    <div class="float-ornament" style="top: 15%; left: 10%; animation-delay: 0s;">❦</div>
+    <div class="float-ornament" style="top: 25%; right: 12%; animation-delay: 3s;">❧</div>
+    <div class="float-ornament" style="bottom: 20%; left: 15%; animation-delay: 6s;">⚜</div>
+    <div class="float-ornament" style="bottom: 30%; right: 10%; animation-delay: 9s;">❦</div>
+
+    <div class="container">
+        <div class="wax-seal">♔</div>
+        <div class="monogram">S · V</div>
+        <div class="divider"></div>
+        <div class="date-display">XIV Februarius MMXXVI</div>
+        
+        <h1><span class="typewriter">Will you be my valentine?</span></h1>
+        <p class="subtitle">A humble entreaty on this most auspicious occasion</p>
+        
+        <div class="heart-ornament">♥</div>
+        
+        <div class="button-container">
+            <button id="yesBtn">With Pleasure</button>
+            <button id="noBtn">I Must Decline</button>
+            <div class="yes-hint">This would make me ever so happy ✦</div>
+        </div>
+    </div>
+
+    <!-- Celebration overlay -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-frame">
+            <h2>Exquisite!</h2>
+            <div class="divider"></div>
+            <div class="celebration-ornament">♥</div>
+            <p class="celebration-message">Your acceptance brings me immeasurable joy.<br>This shall be a Valentine's Day to remember.</p>
+            <div class="love-note">
+                "Love is composed of a single soul inhabiting two bodies." — Aristotle
+            </div>
+            <p class="celebration-signature">Forever yours ✦</p>
+        </div>
+    </div>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let dotX = 0, dotY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Create cursor trail
+            if (Math.random() > 0.8) {
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+                document.body.appendChild(trail);
+                setTimeout(() => trail.remove(), 800);
+            }
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            dotX += (mouseX - dotX) * 0.4;
+            dotY += (mouseY - dotY) * 0.4;
+            
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            cursorDot.style.left = dotX + 'px';
+            cursorDot.style.top = dotY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Rose petals
+        function createRosePetal() {
+            const petal = document.createElement('div');
+            petal.className = 'rose-petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 25000);
+        }
+
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createRosePetal(), i * 1000);
+        }
+        setInterval(createRosePetal, 2000);
+
+        // Music control (visual only - no actual audio)
+        const musicControl = document.getElementById('musicControl');
+        let musicPlaying = false;
+
+        musicControl.addEventListener('click', () => {
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                musicControl.classList.add('playing');
+            } else {
+                musicControl.classList.remove('playing');
+            }
+        });
+
+        // No button behavior
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+
+        let isFixed = false;
+        let noClickCount = 0;
+
+        function moveNoButton(clientX, clientY) {
+            if (!isFixed) {
+                noBtn.style.position = 'fixed';
+                isFixed = true;
+            }
+
+            const btnRect = noBtn.getBoundingClientRect();
+            const safeZone = 180;
+            
+            let newX = Math.random() * (window.innerWidth - btnRect.width);
+            let newY = Math.random() * (window.innerHeight - btnRect.height);
+            
+            const distanceX = Math.abs(newX - clientX);
+            const distanceY = Math.abs(newY - clientY);
+            
+            if (distanceX < safeZone || distanceY < safeZone) {
+                newX = clientX > window.innerWidth / 2 ? 
+                    Math.random() * (window.innerWidth / 2 - btnRect.width) : 
+                    window.innerWidth / 2 + Math.random() * (window.innerWidth / 2 - btnRect.width);
+                
+                newY = clientY > window.innerHeight / 2 ? 
+                    Math.random() * (window.innerHeight / 2 - btnRect.height) : 
+                    window.innerHeight / 2 + Math.random() * (window.innerHeight / 2 - btnRect.height);
+            }
+            
+            newX = Math.max(20, Math.min(window.innerWidth - btnRect.width - 20, newX));
+            newY = Math.max(20, Math.min(window.innerHeight - btnRect.height - 20, newY));
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            noBtn.style.transform = 'none';
+
+            // Enlarge yes button after multiple attempts
+            noClickCount++;
+            if (noClickCount > 3) {
+                yesBtn.classList.add('enlarged');
+            }
+        }
+
+        noBtn.addEventListener('mouseenter', function(e) {
+            moveNoButton(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isFixed) {
+                const btnRect = noBtn.getBoundingClientRect();
+                const distance = Math.sqrt(
+                    Math.pow(e.clientX - (btnRect.left + btnRect.width / 2), 2) +
+                    Math.pow(e.clientY - (btnRect.top + btnRect.height / 2), 2)
+                );
+                
+                if (distance < 140) {
+                    moveNoButton(e.clientX, e.clientY);
+                }
+            }
+        });
+
+        // Yes button celebration
+        yesBtn.addEventListener('click', function() {
+            celebration.classList.add('active');
+            
+            // Elegant confetti
+            const colors = ['#8B0000', '#D4AF37', '#2C5F2D'];
+            const shapes = ['●', '♦', '■', '▲', '♥'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confettiDrift ${Math.random() * 3 + 4}s linear forwards`;
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                    celebration.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 7000);
+                }, i * 20);
+            }
+
+            // Sparkle effect
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.textContent = '✦';
+                    sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    sparkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    sparkle.style.opacity = '0';
+                    sparkle.style.animation = 'sparkle 2s ease-out';
+                    celebration.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 40);
+            }
+        });
+
+        const sparkleStyle = document.createElement('style');
+        sparkleStyle.textContent = `
+            @keyframes sparkle {
+                0% { opacity: 0; transform: scale(0) rotate(0deg); }
+                50% { opacity: 1; transform: scale(1) rotate(180deg); }
+                100% { opacity: 0; transform: scale(0) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(sparkleStyle);
+
+        // Mobile touch support
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            moveNoButton(touch.clientX, touch.clientY);
+        });
+
+        // Hover effect on buttons
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+            });
+            btn.addEventListener('mouseleave', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+            });
+        });
+    </script>
+</body>
+</html>
